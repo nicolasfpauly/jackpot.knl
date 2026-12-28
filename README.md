@@ -1,32 +1,25 @@
-# Jackpot 0.1.3
+# Jackpot
 
-Four modulation reels for the original OP-1 · HK 3.4 beta 27 · experimental. Requires a free feature LFO slot.
+Four reels for modulation.
 
-[Download jackpot.knl](https://github.com/nicolasfpauly/jackpot.knl/raw/main/dist/jackpot.knl) · [Animated host preview](images/jackpot.gif)
+0.1.3 · HK 3.4 beta 27 · experimental · OP-1 original
 
-| Play | Hold Shift |
-| --- | --- |
-| ![Play](images/jackpot.png) | ![Shift](images/jackpot-shift.png) |
+[Download jackpot.knl](dist/jackpot.knl?raw=true) · [Guide](https://nicolasfpauly.github.io/Qennel/knl/#jackpot)
 
-## Display and modulation
+<img src="images/jackpot.png" alt="Jackpot modulation route" width="640">
 
-The four reels use the original OP-1 glyphs at 90% of the previous height. Labels use up to four characters, including TLTX, TLTY, DCAY, SYNT, PTCH and STRP. All four reels stay fixed when Shift reveals a label or the destination changes.
+## Controls
 
-The selected bank now samples modulation on HK’s 64-sample clock. STRP, SEQ and outgoing CC can follow a moving source without a key press. KEY and VELO still need a note. Instrument, pitch, envelope and effect changes are applied when the corresponding audio pass runs. A silent instrument stays silent. Tape locate and BPM changes remain manual.
+Open **Shift + T4** on Synth or Drum. Select Jackpot and enable the LFO.
 
-## Playing
+Turn blue for source, green for destination, white for parameter and orange for depth. Zero disables modulation. Negative values reverse it.
 
-Select JACKPOT from Shift + T4 in Synth or Drum. Turn blue for the source, green for the destination, white for its parameter and red for depth. The middle row is active. Turn red from −100 to +100 in steps of 10. Zero disables modulation. Negative depth reverses the offset.
+Click an encoder to spin one reel. Shift + click spins all four. Hold Shift to reveal encoder colours or envelope stages. [Shift screen](images/jackpot-shift.png)
 
-- Push one encoder to draw a different value where a choice exists. Shift + push draws the whole route. Random draws exclude zero depth, external MIDI output, tape locate and tempo changes. A full roll skips disabled FX. A source still needs a signal, such as playing audio on the chosen track.
-- A draw changes the sound immediately. The four reels then settle from left to right in about two seconds. Turning an encoder cancels the visual roll.
-- Hold Shift to read ADSR stage names or the corresponding encoder colours for engine and FX controls. These two groups have no universal parameter names.
-- For MIDI CC input, Shift + blue selects CC 0–119, initially 1. USB input uses all channels. For MIDI CC output, white chooses CC 0–119 on channel 1. Output is centred on 64 and limited to about 30 messages per second. No output is sent at zero depth.
 
-<details>
-<summary>Sources and destinations</summary>
 
-## Sources
+
+### Sources
 
 | Group | Values |
 | --- | --- |
@@ -39,7 +32,7 @@ Select JACKPOT from Shift + T4 in Synth or Drum. Turn blue for the source, green
 | Tracks | TRK 1 to TRK 4 and TAPE MIX use pre-fader sidechain data |
 | External | MIDI CC |
 
-## Destinations
+### Destinations
 
 SYNTH or DRUM follows the instrument mode. ENV and FX operate on that instrument. PITCH reaches up to one octave either side on pitched synth voices. VOLUME adjusts instrument bus gain from silence to twice unity, with saturation. STRIP offers HPF, LPF, FREQ, GAIN, Q, DRIVE and LEVEL when an insert is present. SEQ offers labels from the active compatible sequencer. A saved optional target is inactive if the provider is missing.
 
@@ -47,16 +40,10 @@ SYNTH or DRUM follows the instrument mode. ENV and FX operate on that instrument
 
 Battery, master FX, a second LFO, tape speed, track faders and pan are excluded. No firmware or Strip modification is included.
 
-</details>
+## Install
 
-## Build and checks
+Install in Qennel and restart. Requires a free feature LFO slot.
 
-Use the stock source archive for beta 27, Kennel commit 57f5b3dd28d0346c791a0c3fd9d8888552cab9b8. Set KENNEL to its absolute ext/kennel path, TC to the Blackfin toolchain root and PYTHON to Python 3.14. Run from the repository root.
+## Credits
 
-    sh build.sh jackpot
-    sh tests/jackpot.sh
-    sh tests/jackpot.sh preview
-
-The last command uses ImageMagick to regenerate the two PNGs and the scripted GIF. The sanitised host checks use simulated firmware calls and the actual wheel, rendering, controller and modulation code. They cover 10,000 draws, 28 inputs, mode restrictions, depth, transport guards, MIDI throttling, parameter routing and three panel layouts. Hardware loading, audio timing, coexistence with other consumers of HK's shared master listener, and preset save/reload still need an OP-1 test. Back up sounds before testing.
-
-Firmware bindings follow the SDK examples Heaven's Gates, Quad, Pinboard and the core mixer. See LICENSE and NOTICE at the repository root. The bitmap atlas uses the stock OP-1 R246 opfont.svg outlines.
+Nicolas Franck Pauly · Hundekraft · [Licence](LICENSE) · [Notice](NOTICE)

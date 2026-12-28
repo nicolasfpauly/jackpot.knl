@@ -6,7 +6,7 @@ Four reels for modulation.
 
 [Download jackpot.knl](dist/jackpot.knl?raw=true) · [Guide](https://nicolasfpauly.github.io/Qennel/knl/#jackpot)
 
-<img src="images/jackpot.png" alt="Jackpot modulation route" width="640">
+<img src="images/jackpot.gif" alt="Jackpot demo reels shuffle and return to BATTERY, SYNT, RED and +100" width="640">
 
 ## Controls
 

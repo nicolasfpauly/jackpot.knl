@@ -1,6 +1,6 @@
 # Jackpot 0.1.3
 
-An experimental LFO for the original OP-1 running standard Hundekraft 3.4 beta 27. The module uses the MIDI LFO class, registers a JACKPOT row and stores its routing in the eight LFO words of the sound. It needs a free feature LFO slot. The core supports eight such types including bundled and bridged ones.
+Four modulation reels for the original OP-1 · HK 3.4 beta 27 · experimental. Requires a free feature LFO slot.
 
 [Download jackpot.knl](https://github.com/nicolasfpauly/jackpot.knl/raw/main/dist/jackpot.knl) · [Animated host preview](images/jackpot.gif)
 
@@ -23,6 +23,9 @@ Select JACKPOT from Shift + T4 in Synth or Drum. Turn blue for the source, green
 - Hold Shift to read ADSR stage names or the corresponding encoder colours for engine and FX controls. These two groups have no universal parameter names.
 - For MIDI CC input, Shift + blue selects CC 0–119, initially 1. USB input uses all channels. For MIDI CC output, white chooses CC 0–119 on channel 1. Output is centred on 64 and limited to about 30 messages per second. No output is sent at zero depth.
 
+<details>
+<summary>Sources and destinations</summary>
+
 ## Sources
 
 | Group | Values |
@@ -43,6 +46,8 @@ SYNTH or DRUM follows the instrument mode. ENV and FX operate on that instrument
 **Manual tape commands** are separate from continuous modulation. Select TAPE POS or BPM with green, set depth, then hold Shift and turn red one detent to apply one relative change. Each detent applies the current signed modulation, irrespective of turn direction. The maximum step is four seconds or 20 BPM. Locate suspends the loop. Tempo changes are saved with the tape. Recording blocks both commands. Avoid turning repeatedly unless multiple changes are intended.
 
 Battery, master FX, a second LFO, tape speed, track faders and pan are excluded. No firmware or Strip modification is included.
+
+</details>
 
 ## Build and checks
 

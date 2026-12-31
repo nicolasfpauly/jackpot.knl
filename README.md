@@ -16,29 +16,80 @@ Turn blue for source, green for destination, white for parameter and orange for 
 
 Click an encoder to spin one reel. Shift + click spins all four. Hold Shift to reveal encoder colours or envelope stages. [Shift screen](images/jackpot-shift.png)
 
+## Sources · blue
 
+### Tape and timing
 
+- **Tape position** · Progress through the entire tape.
+- **Loop position** · Progress through the active loop.
+- **Clip position** · Progress through the current clip on the selected track.
+- **Tempo** · Current tape tempo from 40 to 220 BPM.
+- **Beat** · A rising ramp that resets every beat.
+- **Bar** · A rising ramp that resets every four beats.
 
-### Sources
+### Notes and envelope controls
 
-| Group | Values |
-| --- | --- |
-| Tape | TAPE POS, LOOP POS within an enabled loop, CLIP POS on the selected track |
-| Timing | BPM over 40–220, BEAT, BAR (four counted beats, reset on transport changes) |
-| Notes | KEY MAP and KEY VEL of the latest incoming note. Internal keys need a velocity provider such as KeyVel for dynamic velocity |
-| Controls | ATTACK, DECAY, SUSTAIN and RELEASE read the current synth T2 settings. Engines with custom T2 pages can assign other meanings to those words |
-| Machine | TILT X and TILT Y, CLOCK over the day, IDLE up to ten seconds |
-| Audio | INPUT from the selected mic, line, radio or USB source when a read observer is available. SUB, BASS, MID, AIR and PEAK from the master listener before the master effect |
-| Tracks | TRK 1 to TRK 4 and TAPE MIX use pre-fader sidechain data |
-| External | MIDI CC |
+- **Key** · Pitch of the last note played.
+- **Velocity** · How hard the last note was played.
+- **Attack** · Current synth attack setting.
+- **Decay** · Current synth decay setting.
+- **Sustain** · Current synth sustain setting.
+- **Release** · Current synth release setting.
 
-### Destinations
+The built-in keys need a velocity provider such as KeyVel for dynamic velocity. The four envelope sources read the synth’s T2 controls, which vary by engine.
 
-SYNTH or DRUM follows the instrument mode. ENV and FX operate on that instrument. PITCH reaches up to one octave either side on pitched synth voices. VOLUME adjusts instrument bus gain from silence to twice unity, with saturation. STRIP offers HPF, LPF, FREQ, GAIN, Q, DRIVE and LEVEL when an insert is present. SEQ offers labels from the active compatible sequencer. A saved optional target is inactive if the provider is missing.
+### Motion and time
 
-**Manual tape commands** are separate from continuous modulation. Select TAPE POS or BPM with green, set depth, then hold Shift and turn red one detent to apply one relative change. Each detent applies the current signed modulation, irrespective of turn direction. The maximum step is four seconds or 20 BPM. Locate suspends the loop. Tempo changes are saved with the tape. Recording blocks both commands. Avoid turning repeatedly unless multiple changes are intended.
+- **Tilt X** · Side-to-side tilt.
+- **Tilt Y** · Front-to-back tilt.
+- **Clock** · Time of day over 24 hours.
+- **Idle time** · Time since the last interaction, up to 10 seconds.
 
-Battery, master FX, a second LFO, tape speed, track faders and pan are excluded. No firmware or Strip modification is included.
+### Audio
+
+- **Audio input** · Level from the selected mic, line, radio or USB input when available.
+- **Sub-bass** · Energy in the lowest frequencies.
+- **Bass** · Low-frequency energy above the sub-bass range.
+- **Midrange** · Energy in the middle frequencies.
+- **Air** · Energy in the highest frequencies.
+- **Peak** · Peak level of the full mix.
+
+The four frequency bands and peak level are measured before the master effect.
+
+### Tape tracks and MIDI
+
+- **Track 1** · Track 1 level before the fader.
+- **Track 2** · Track 2 level before the fader.
+- **Track 3** · Track 3 level before the fader.
+- **Track 4** · Track 4 level before the fader.
+- **Tape mix** · Combined level of all four tracks before the faders.
+- **MIDI Control Change input** · Incoming USB MIDI on any channel. Shift + blue selects controller 0–119.
+
+### 0.1.4 preview
+
+- **Battery level** · Remaining charge. Shown as BATT in the animation, unavailable in the 0.1.3 download.
+
+## Destinations · green
+
+Turn white to choose a parameter. Strip and sequencer routes stay inactive when their provider is unavailable.
+
+### Continuous modulation
+
+- **Synth or drum engine** · One of the active engine’s four controls.
+- **Envelope** · Attack, decay, sustain or release.
+- **Instrument effect** · One of the active effect’s four controls.
+- **Volume** · Instrument gain from silence to twice unity, with saturation.
+- **Pitch** · Up to one octave up or down on pitched synth voices.
+- **Channel strip** · High-pass, low-pass, frequency, gain, resonance (Q), drive or level.
+- **Sequencer** · Up to four controls exposed by the active sequencer.
+- **MIDI Control Change output** · Controller 0–119 on MIDI channel 1.
+
+### Manual tape commands
+
+- **Tape position** · Jump up to four seconds. Seeking suspends the loop.
+- **Tempo** · Change by up to 20 BPM. The tape stores the new tempo.
+
+Hold **Shift** and turn **orange** one click per change. The source and signed depth determine the direction. Both commands are disabled while recording.
 
 ## Install
 

@@ -1,8 +1,15 @@
 # Jackpot
 
+## Beta 35 review
+
+Original OP-1 · HK 3.4 beta 35 · Blackfin GCC 7.3.0. Local SDK checks only. Hardware testing pending.
+
+- [jackpot.knl](dist/jackpot.knl?raw=true) · 37,466 bytes of RAM
+
+
 Four reels for modulation.
 
-0.1.3 · HK 3.4 beta 27 · experimental · OP-1 original
+0.1.3 · HK 3.4 beta 35 · experimental · OP-1 original
 
 [Download jackpot.knl](dist/jackpot.knl?raw=true) · [Guide](https://nicolasfpauly.github.io/Qennel/knl/#jackpot)
 
